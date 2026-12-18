@@ -1,0 +1,147 @@
+:root {
+  --bg: #0a0a0f;
+  --bg-secondary: #12121a;
+  --fg: #e0e0e8;
+  --muted: #6b6b80;
+  --accent: #00ff88;
+  --accent-glow: rgba(0, 255, 136, 0.4);
+  --card: #1a1a24;
+  --border: #2a2a3a;
+  --choice-rock: #8b0000;
+  --choice-paper: #c0c0c0;
+  --choice-scissors: #3a5f0b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  padding: 30px;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, var(--fg), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+header .subtitle {
+  color: var(--muted);
+  font-size: 1rem;
+  letter-spacing: 2px;
+}
+
+.choices {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.choice-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.2rem;
+  padding: 15px 30px;
+  background: var(--card);
+  color: var(--fg);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 180px;
+  text-align: left;
+  gap: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.choice-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px var(--accent-glow);
+}
+
+.choice-btn:active {
+  transform: translateY(1px);
+}
+
+.choice-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.choice-btn .emoji {
+  font-size: 1.5rem;
+}
+
+.result-area {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.result {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  min-height: 2rem;
+}
+
+.score {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.score strong {
+  color: var(--accent);
+}
+
+footer {
+  margin-top: 30px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Animations */
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.choice-btn.popped {
+  animation: pop 0.3s ease;
+}
